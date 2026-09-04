@@ -39,6 +39,12 @@ cd GMR-Optimizer-Protected-linux-x86_64-20260902
 - `Open-User-Data`：打开任务、日志和数据库目录
 - `Install-SMPLX-Model`：安装客户自行取得授权的 SMPL-X 模型
 
+## 修改 IK 配置
+
+可编辑的 IK JSON 位于解压目录的 `config/ik_configs/`。修改重定向目标、权重或约束后，重新提交转换任务即可生效，不需要重新编译或重启服务。
+
+修改前建议备份原 JSON。程序还保留了内嵌默认配置：外部 JSON 存在时优先读取外部版本；删除某个外部 JSON 后，该项会回退到内嵌默认版本。
+
 局域网启动：
 
 ```bash
@@ -59,7 +65,7 @@ cd GMR-Optimizer-Protected-linux-x86_64-20260902
 
 ## 数据位置
 
-任务、日志和数据库默认保存在程序目录的 `user_data/` 下。请勿手工修改 `app/` 和 `runtime_env/`。
+任务、日志和数据库默认保存在程序目录的 `user_data/` 下。除 `config/ik_configs/` 外，请勿手工修改 `app/` 和 `runtime_env/`。
 
 需要将数据放到其他磁盘时，可在首次启动前设置：
 
@@ -71,4 +77,3 @@ export GMR_PORTABLE_DATA_DIR=/path/to/gmr-data
 ## 当前版本
 
 `v2026.09.04` 修复了批量处理只能提交第一个文件的问题。批次中的所有输入文件现在可以依次创建任务，并在提交完成后清理临时上传数据。
-
