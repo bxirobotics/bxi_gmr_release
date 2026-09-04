@@ -6,6 +6,8 @@ GMR Optimizer is a Linux desktop Web tool for robot motion retargeting, post-pro
 
 Before using an AI assistant to import files, troubleshoot problems, or adjust IK weights, ask it to read the [AI operation and debugging guide](AI-GUIDE.md).
 
+First-time users can follow the [complete user tutorial (Chinese)](USER-GUIDE.md), which explains all four pages and their common controls.
+
 ## Download
 
 Download the latest version from the [Releases](https://github.com/bxirobotics/bxi_gmr_release/releases) page:
