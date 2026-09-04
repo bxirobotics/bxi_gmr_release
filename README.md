@@ -1,5 +1,7 @@
 # GMR Optimizer Demo
 
+[中文](README.md) | [English](README.en.md)
+
 GMR Optimizer 是面向机器人动作重定向、后处理、仿真预览和轨迹编辑的 Linux 桌面 Web 工具。发布包已经包含运行环境，客户无需单独安装 Conda 或 Python。
 
 需要让 AI 助手协助导入、调试或修改 IK 权重时，请先让它阅读 [AI 使用与调试指南](AI-GUIDE.md)。
