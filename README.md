@@ -1,6 +1,6 @@
 # GMR Optimizer Demo
 
-GMR Optimizer 是面向机器人动作重定向、后处理、仿真预览和轨迹编辑的 Linux 桌面 Web 工具。发布包已经包含运行环境，客户无需单独安装 Conda 或 Python。
+GMR Optimizer 是面向机器人动作重定向、后处理、仿真预览和轨迹编辑的 Linux 桌面 Web 工具。发布包已经包含运行环境，用户无需单独安装 Conda 或 Python。
 
 ## 下载
 
@@ -73,7 +73,3 @@ cd GMR-Optimizer-Protected-linux-x86_64-20260902
 export GMR_PORTABLE_DATA_DIR=/path/to/gmr-data
 ./GMR-Optimizer
 ```
-
-## 当前版本
-
-`v2026.09.04` 修复了批量处理只能提交第一个文件的问题。批次中的所有输入文件现在可以依次创建任务，并在提交完成后清理临时上传数据。
