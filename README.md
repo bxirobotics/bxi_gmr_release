@@ -6,6 +6,8 @@ GMR Optimizer 是面向机器人动作重定向、后处理、仿真预览和轨
 
 需要让 AI 助手协助导入、调试或修改 IK 权重时，请先让它阅读 [AI 使用与调试指南](AI-GUIDE.md)。
 
+第一次使用请阅读 [完整使用教程](USER-GUIDE.md)，其中逐项说明了四个页面和全部常用操作。
+
 ## 下载
 
 请从仓库右侧的 [Releases](https://github.com/bxirobotics/bxi_gmr_release/releases) 页面下载最新版本：
