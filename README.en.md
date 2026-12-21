@@ -1,85 +1,102 @@
-# GMR Optimizer Demo
+<div align="center">
 
-[中文](README.md) | [English](README.en.md)
+# GMR Optimizer
 
-GMR Optimizer is a Linux desktop Web tool for robot motion retargeting, post-processing, simulation preview, and trajectory editing. The release package includes its runtime environment, so customers do not need to install Conda or Python separately.
+**Humanoid Motion Retargeting, Post-Processing, Simulation Preview & Frame-Level Trajectory Editor**
 
-Before using an AI assistant to import files, troubleshoot problems, or adjust IK weights, ask it to read the [AI operation and debugging guide](AI-GUIDE.md).
+Self-contained Linux Desktop Web App · Bundled runtime, zero Conda or Python setup required
 
-First-time users can follow the [complete user tutorial (Chinese)](USER-GUIDE.md), which explains all four pages and their common controls.
+[中文](README.md) · [English](README.en.md) · [User Guide (ZH)](USER-GUIDE.md) · [AI Debugging Guide](AI-GUIDE.md) · [**Download Latest Release**](https://github.com/bxirobotics/bxi_gmr_release/releases/latest)
 
-## Download
+<br/>
 
-Download the latest version from the [Releases](https://github.com/bxirobotics/bxi_gmr_release/releases) page:
+<img src="docs/images/ui-editor-dark.png" alt="GMR Optimizer Motion Editor (Dark Mode)" width="100%" />
 
-- `GMR-Optimizer-linux-x86_64.tar.gz`: application package
-- `GMR-Optimizer-linux-x86_64.tar.gz.sha256`: SHA256 checksum file
+</div>
 
-Verify the download:
+---
+
+## Interface Preview
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/ui-workspace-light.png" alt="Single-File Retargeting Workspace (Light Mode)" width="100%" />
+      <sub><b>Single-File Workspace</b> · Low-glare Light Theme</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/ui-batch-dark.png" alt="Batch Queue Workspace (Dark Mode)" width="100%" />
+      <sub><b>Batch Retargeting Queue</b> · Dark Mode</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Highlights
+
+- **Multi-Source Motion Input**: Auto-detects `HMR / FlowHMR SMPL-H (.npz / .bvh)`, `GVHMR (.pt)`, `AMASS / SMPL-X (.npz)`, `Xsens / Lafan1 / Nokov / SOMA (.bvh)`, and offline FBX files.
+- **Curated Robot Assets**: Ships with **`ELF3 (With Hands)`**, **`ELF3 (No Hands)`**, and **`Unitree G1`**, paired with editable external IK configs (`config/ik_configs/`).
+- **Frame-Level Motion Editor**: Native `robot_motion.pkl` & ELF3 `.npz` editing with crisp live playback, COM / support-polygon overlay, purple self-collision highlighting, spike smoothing, and one-click COM stabilization.
+- **Modern Dual-Theme UI**: Streamlined Single-File, Batch, and Motion Editor views with instant Light / Dark switching and token-protected LAN mode.
+
+| Bundled Robot | ID | DoF | Notes |
+| :--- | :--- | :---: | :--- |
+| **ELF3 (With Hands)** | `elf3` | 29 DoF | Default recommended model with hand collision avoidance |
+| **ELF3 (No Hands)** | `elf3_no_hands` | 29 DoF | Lightweight handless variant for all ELF3 workflows |
+| **Unitree G1** | `unitree_g1` | 29 DoF | Standard 29-DoF whole-body retargeting & preview |
+
+---
+
+## Quick Start
+
+> **Requirements**: Linux `x86_64` (Ubuntu 22.04 recommended) · ~3 GB free disk space · Modern browser (Chrome / Chromium) · Desktop OpenGL for MuJoCo simulation windows.
+
+### 1. Download & Verify
+
+Download `GMR-Optimizer-linux-x86_64.tar.gz` and `GMR-Optimizer-linux-x86_64.tar.gz.sha256` from [Releases](https://github.com/bxirobotics/bxi_gmr_release/releases/latest):
 
 ```bash
 sha256sum -c GMR-Optimizer-linux-x86_64.tar.gz.sha256
 ```
 
-## System Requirements
-
-- Linux x86_64; Ubuntu 22.04 is recommended
-- Approximately 3 GB of free disk space for extraction and task data
-- Chromium, Chrome, or another modern browser
-- A desktop display and OpenGL environment for MuJoCo simulation windows
-
-## Quick Start
+### 2. Extract & Launch
 
 ```bash
 tar -xzf GMR-Optimizer-linux-x86_64.tar.gz
-cd GMR-Optimizer-Protected-linux-x86_64-20260902
+cd GMR-Optimizer-Protected-linux-x86_64-20261221
 ./GMR-Optimizer
 ```
 
-On first launch, the application prepares its bundled runtime environment and then opens GMR Web automatically. Do not move the extracted directory after the first launch. To relocate the application, extract the original archive again at the new location.
+The first launch initializes the bundled runtime and opens GMR Web automatically. Do not move the extracted directory afterward; to relocate, re-extract the original archive at the target path.
 
-Main launchers:
+<details>
+<summary><b>Launchers, LAN Mode, IK Tuning & SMPL-X Setup</b></summary>
 
-- `GMR-Optimizer`: start GMR Web
-- `Stop-GMR-Optimizer`: stop GMR Web
-- `Open-User-Data`: open the directory containing tasks, logs, and the database
-- `Install-SMPLX-Model`: install a customer-licensed SMPL-X model
+#### Launchers
+- `./GMR-Optimizer` — Start local Web UI (`127.0.0.1:7870`)
+- `./GMR-Optimizer --lan` — Start in LAN mode with a token-authenticated URL
+- `./Stop-GMR-Optimizer` — Stop the running service
+- `./Open-User-Data` — Open jobs, logs, and database directory (defaults to `user_data/`; override before first launch via `GMR_PORTABLE_DATA_DIR`)
 
-## Editing IK Configurations
+#### Editable IK Configurations
+Editable IK JSON files live in `config/ik_configs/`. Changes apply immediately to newly submitted jobs without restarting; deleting an external file falls back to the embedded default.
 
-Editable IK JSON files are located in `config/ik_configs/` inside the extracted directory. After changing retargeting targets, weights, or constraints, submit a new conversion task. Recompilation and service restart are not required.
-
-Back up the original JSON file before editing it. The application also contains embedded default configurations. An external JSON file always takes priority; if an external JSON file is deleted, that configuration falls back to its embedded default.
-
-Start in LAN mode:
-
-```bash
-./GMR-Optimizer --lan
-```
-
-The terminal displays a URL containing an access token. Do not share this URL with untrusted devices.
-
-## SMPL-X Model
-
-Due to model licensing restrictions, the release package does not include `SMPLX_NEUTRAL.npz`. Features that do not depend on SMPL-X, including BVH conversion, PKL/NPZ editing, post-processing, and simulation, can be used without this model.
-
-To process SMPL-X, AMASS, or GVHMR input, obtain the model under the appropriate license and run:
+#### SMPL-X Model (Optional)
+Due to licensing terms, `SMPLX_NEUTRAL.npz` is not bundled. BVH, FlowHMR, PKL/NPZ editing, post-processing, and simulation work out of the box. For SMPL-X / AMASS / GVHMR inputs, install your licensed model via:
 
 ```bash
 ./Install-SMPLX-Model /path/to/SMPLX_NEUTRAL.npz
 ```
 
-## Data Location
+</details>
 
-Tasks, logs, and the database are stored in `user_data/` by default. Do not manually modify `app/` or `runtime_env/`. The editable `config/ik_configs/` directory is the exception.
+---
 
-To store user data on another disk, set the following before the first launch:
+## Changelog
 
-```bash
-export GMR_PORTABLE_DATA_DIR=/path/to/gmr-data
-./GMR-Optimizer
-```
-
-## Current Version
-
-`v2026.09.04` fixes an issue where batch processing submitted only the first file. All files in a batch can now create tasks in sequence, and temporary upload data is removed after submission completes.
+### `v2026.12.21`
+- **Redesigned UI & Dark Mode**: Rebuilt single-file and batch workspaces with a refined low-glare layout and instant Light / Dark theme toggle.
+- **Motion Editor Upgrades**: High-clarity playback rendering, improved SONIC / RGMT orientation & joint-order handling, COM stabilization, and self-collision overlay.
+- **FlowHMR Support**: Added dedicated `BVH FlowHMR (SMPL-H)` input support and automatic upright-stance global height compensation to eliminate floating offsets.
+- **Performance & Curated Assets**: Bundled core IK, post-processing, and editor performance improvements; curated robot assets to `ELF3 (With Hands)`, `ELF3 (No Hands)`, and `Unitree G1`.
